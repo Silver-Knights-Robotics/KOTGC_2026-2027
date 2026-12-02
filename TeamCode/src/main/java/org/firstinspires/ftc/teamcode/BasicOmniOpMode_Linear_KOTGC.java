@@ -94,9 +94,9 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
     private DcMotor backRightDrive = null;
     private DcMotor launcher2 = null;
     private DcMotor launcher1 = null;
-    private DcMotor FunniArm = null;
+    private Servo FunniArm = null;
     private DcMotor intake = null;
-    private Servo servo1 = null;
+    private Servo FunniArm2 = null;
     private Servo servo2 = null;
     @Override
     public void runOpMode() {
@@ -108,7 +108,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         launcher1 = hardwareMap.get(DcMotor.class, "launcher1");
-        FunniArm = hardwareMap.get(DcMotor.class, "main_arm");
+        FunniArm = hardwareMap.get(Servo.class, "main_arm");
+        FunniArm2 = hardwareMap.get(Servo.class, "main_arm 2");
         launcher2 = hardwareMap.get(DcMotor.class, "launcher2");
         intake = hardwareMap.get(DcMotor.class, "intake");
         // ########################################################################################
@@ -190,6 +191,20 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             backLeftPower   = gamepad1.a ? 1.0 : 0.0;  // A gamepad
             frontRightPower = gamepad1.y ? 1.0 : 0.0;  // Y gamepad
             backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
+
+           if (gamepad1.dpad_up) {
+                servo1.setPosition((servo1.getPosition() + 0.01));
+            }
+            if (gamepad1.dpad_down) {
+                servo1.setPosition((servo1.getPosition() - 0.01));
+            }
+
+            if (gamepad1.dpad_left) {
+                servo2.setPosition((servo2.getPosition() + 0.01));
+            }
+            if (gamepad1.dpad_right) {
+                servo2.setPosition((servo2.getPosition() - 0.01));
+            }
             */
 
 
@@ -200,12 +215,13 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             backRightDrive.setPower(backRightPower);
 
             if(gamepad1.dpad_up){
-                FunniArm.setPower((FunniArm.getPower() + 0.01));
+                FunniArm.setDirection((FunniArm.getPosition() + 0.01));
             }
             if(gamepad1.dpad_down){
-                FunniArm.setPower((FunniArm.getPower() - 0.01));
-
+                FunniArm2.setDirection((FunniArm.getPosition() - 0.01));
             }
+            telemetry.addData("Servo Position", FunniArm.getPosition());
+            telemetry.addData("Servo Position", FunniArm2.getPosition());
             launcher1.setPower(gamepad1.left_trigger);
             launcher2.setPower(gamepad1.right_trigger);
             @TeleOp(name = "BIOBUZZ AprilTag Cluster", group = "Vision")
