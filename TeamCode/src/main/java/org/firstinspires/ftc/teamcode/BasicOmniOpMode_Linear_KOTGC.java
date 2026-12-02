@@ -94,9 +94,9 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
     private DcMotor backRightDrive = null;
     private DcMotor launcher2 = null;
     private DcMotor launcher1 = null;
-    private Servo FunniArm = null;
+    private DcMotor FunniArm = null;
     private DcMotor intake = null;
-    private Servo FunniArm2 = null;
+    private Servo servo1 = null;
     private Servo servo2 = null;
     @Override
     public void runOpMode() {
@@ -108,7 +108,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         launcher1 = hardwareMap.get(DcMotor.class, "launcher1");
-        FunniArm = hardwareMap.get(Servo.class, "main_arm");
+        FunniArm = hardwareMap.get(DcMotor.class, "main_arm");
         launcher2 = hardwareMap.get(DcMotor.class, "launcher2");
         intake = hardwareMap.get(DcMotor.class, "intake");
         // ########################################################################################
@@ -192,6 +192,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
             */
 
+
             // Send calculated power to wheels
             frontLeftDrive.setPower(frontLeftPower);
             frontRightDrive.setPower(frontRightPower);
@@ -199,10 +200,10 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             backRightDrive.setPower(backRightPower);
 
             if(gamepad1.dpad_up){
-                FunniArm.setDirection((FunniArm.getPosition() + 0.01));
+                FunniArm.setPower((FunniArm.getPower() + 0.01));
             }
             if(gamepad1.dpad_down){
-                FunniArm.setDirection((FunniArm.getPosition() - 0.01));
+                FunniArm.setPower((FunniArm.getPower() - 0.01));
 
             }
             launcher1.setPower(gamepad1.left_trigger);
