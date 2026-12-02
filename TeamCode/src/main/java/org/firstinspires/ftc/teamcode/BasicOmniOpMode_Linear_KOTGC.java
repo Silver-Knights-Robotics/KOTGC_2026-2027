@@ -101,7 +101,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         launcher1.setDirection(DcMotor.Direction.FORWARD);
         launcher2.setDirection(DcMotor.Direction.REVERSE );
-        intake.setDirection(DcMotor.Direction.REVERSE);
+        intake.setDirection(DcMotor.Direction.FORWARD);
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
         telemetry.update();
