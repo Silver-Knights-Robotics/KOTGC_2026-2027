@@ -95,6 +95,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
         // when you first test your robot, push the left joystick forward and observe the direction the wheels turn.
         // Reverse the direction (flip FORWARD <-> REVERSE ) of any wheel that runs backward
         // Keep testing until ALL the wheels move the robot forward when you push the left joystick forward.
+
         frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -102,6 +103,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
         launcher1.setDirection(DcMotor.Direction.FORWARD);
         launcher2.setDirection(DcMotor.Direction.REVERSE );
         intake.setDirection(DcMotor.Direction.FORWARD);
+        FunniArm.setDirection(Servo.Direction.FORWARD);
+        FunniArm2.setDirection(Servo.Direction.REVERSE);
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
         telemetry.update();
@@ -114,9 +117,10 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             double max;
 
             // POV Mode uses left joystick to go forward & strafe, and right joystick to rotate.
-            double axial   = gamepad1.right_stick_y  ;  // Note: pushing stick forward gives negative value
-            double lateral =  gamepad1.right_stick_y; 
+            double axial   = gamepad1.left_stick_y  ;  // Note: pushing stick forward gives negative value
+            double lateral =  gamepad1.left_stick_y;
             double yaw     =  -gamepad1.right_stick_y;
+
 
 
 
@@ -147,7 +151,17 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
                 backRightPower /= max;
 
             }
-
+            // Normalize the values so no wheel power exceeds 100%
+            // This ensures that the robot maintains the desired motion.
+            max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
+            max = Math.max(max, Math.abs(backLeftPower));
+            max = Math.max(max, Math.abs(backRightPower));
+            if (max > 1.0) {
+                frontLeftPower  /= max;
+                frontRightPower /= max;
+                backLeftPower   /= max;
+                backRightPower  /= max;
+            }
 
             // This is test code:
             //
@@ -166,6 +180,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
 */
 
+
             // Send calculated power to wheels
             frontLeftDrive.setPower(frontLeftPower);
             frontRightDrive.setPower(frontRightPower);
@@ -178,10 +193,10 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             if (gamepad1.dpad_down){
                 FunniArm.setPosition((FunniArm.getPosition() - 0.01));
             }
-            if (gamepad1.dpad_left){
+            if (gamepad1.dpad_up){
                 FunniArm2.setPosition((FunniArm2.getPosition() + 0.01));
             }
-            if (gamepad1.dpad_right){
+            if (gamepad1.dpad_down){
                 FunniArm2.setPosition((FunniArm2.getPosition() - 0.01));
             }
             telemetry.addData("Servo Position", FunniArm.getPosition());
