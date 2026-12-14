@@ -175,6 +175,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             backLeftDrive.setPower(backLeftPower);
             backRightDrive.setPower(backRightPower);
 
+<<<<<<< Updated upstream
             if (gamepad1.dpad_up){
                 FunniArm.setPosition((FunniArm.getPosition() + 0.02));
             }
@@ -183,12 +184,23 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             }
             if (gamepad1.dpad_up){
                 FunniArm2.setPosition((FunniArm2.getPosition() + 0.02));
+=======
+
+            telemetry.addData("Servo Position", FunniArm.getPosition());
+            telemetry.addData("Servo Position", FunniArm2.getPosition());
+            if (gamepad1.dpad_up) {
+                FunniArm.setPosition((FunniArm.getPosition() + 0.01));
+            }
+            if (gamepad1.dpad_down) {
+                FunniArm.setPosition((FunniArm.getPosition() - 0.01));
+            }
+            if (gamepad1.dpad_up) {
+                FunniArm2.setPosition((FunniArm2.getPosition() + 0.01));
+>>>>>>> Stashed changes
             }
             if (gamepad1.dpad_down){
                 FunniArm2.setPosition((FunniArm2.getPosition() - 0.02));
             }
-            telemetry.addData("Servo Position", FunniArm.getPosition());
-            telemetry.addData("Servo Position", FunniArm2.getPosition());
             launcher1.setPower(gamepad1.left_trigger);
             launcher2.setPower(gamepad1.right_trigger);
             @TeleOp(name = "BIOBUZZ AprilTag Cluster", group = "Vision")
