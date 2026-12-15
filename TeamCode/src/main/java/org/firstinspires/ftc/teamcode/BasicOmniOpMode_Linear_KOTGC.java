@@ -117,8 +117,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             double max;
 
             // POV Mode uses left joystick to go forward & strafe, and right joystick to rotate.
-            double axial   = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
-            double lateral =  gamepad1.left_stick_x;
+            double axial   = -gamepad1.left_stick_x;  // Note: pushing stick forward gives negative value
+            double lateral =  gamepad1.left_stick_y;
             double yaw     =   gamepad1.right_stick_x;
 
 
@@ -144,7 +144,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
             max = Math.max(max, Math.abs(backLeftPower));
             max = Math.max(max, Math.abs(backRightPower));
-            if (max > 1.0) {
+            if (max > 0.75)
                 frontLeftPower  /= max;
                 frontRightPower /= max;
                 backLeftPower   /= max;
@@ -174,7 +174,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             frontRightDrive.setPower(frontRightPower);
             backLeftDrive.setPower(backLeftPower);
             backRightDrive.setPower(backRightPower);
-            
+
 
             telemetry.addData("Servo Position", FunniArm.getPosition());
             telemetry.addData("Servo Position", FunniArm2.getPosition());
@@ -247,4 +247,4 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.update();
         }
-    }}}
+    }}
