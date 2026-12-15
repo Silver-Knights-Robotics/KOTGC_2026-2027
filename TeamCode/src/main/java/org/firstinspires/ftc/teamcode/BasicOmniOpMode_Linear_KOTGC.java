@@ -121,10 +121,6 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             double lateral =  gamepad1.left_stick_y;
             double yaw     =   gamepad1.right_stick_x;
 
-
-
-
-
             // Combine the joystick requests for each axis-motion to determine each wheel's power.
             // Set up a variable for each drive wheel to save the power level for telemetry.
             double frontLeftPower  = axial + lateral + yaw;
@@ -144,13 +140,18 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
             max = Math.max(max, Math.abs(backLeftPower));
             max = Math.max(max, Math.abs(backRightPower));
-            if (max > 0.75)
+
+            if (max > 1.0){
                 frontLeftPower  /= max;
                 frontRightPower /= max;
                 backLeftPower   /= max;
                 backRightPower  /= max;
-            }
 
+            }
+            if (max > 0.75){
+                gamepad1.right_trigger /= max;
+                gamepad1.left_trigger /= max;
+            }
             // This is test code:
             //
             // Uncomment the following code to test your motor directions.
@@ -172,7 +173,7 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             // Send calculated power to wheels
             frontLeftDrive.setPower(frontLeftPower);
             frontRightDrive.setPower(frontRightPower);
-            backLeftDrive.setPower(backLeftPower);
+            backLeftDrive.setPower(backLeftPower);  
             backRightDrive.setPower(backRightPower);
 
 
