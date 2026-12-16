@@ -120,14 +120,16 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             double axial   = -gamepad1.left_stick_x;  // Note: pushing stick forward gives negative value
             double lateral =  gamepad1.left_stick_y;
             double yaw     =   gamepad1.right_stick_x;
-
+            double power = gamepad1.left_trigger;
+            double power2 = gamepad1.right_trigger;
             // Combine the joystick requests for each axis-motion to determine each wheel's power.
             // Set up a variable for each drive wheel to save the power level for telemetry.
             double frontLeftPower  = axial + lateral + yaw;
             double frontRightPower = axial - lateral - yaw;
             double backLeftPower   = axial - lateral + yaw;
             double backRightPower  = axial + lateral - yaw;
-
+            double launcher1Power = power;
+            double launcher2Power = power2;
             if(gamepad1.y) {
                 intake.setPower(100);
             }
@@ -148,9 +150,11 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
                 backRightPower  /= max;
 
             }
-            if (max > 0.75){
-                gamepad1.right_trigger /= max;
-                gamepad1.left_trigger /= max;
+            max = Math.max(max, Math.abs(launcher1Power));
+            max = Math.max(max, Math.abs(launcher2Power));
+            if (max > 100){
+                launcher1Power /= max;
+                launcher2Power /= max;
             }
             // This is test code:
             //
@@ -175,7 +179,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             frontRightDrive.setPower(frontRightPower);
             backLeftDrive.setPower(backLeftPower);  
             backRightDrive.setPower(backRightPower);
-
+            launcher1.setPower(launcher1Power);
+            launcher2.setPower(launcher2Power);
 
             telemetry.addData("Servo Position", FunniArm.getPosition());
             telemetry.addData("Servo Position", FunniArm2.getPosition());
@@ -192,8 +197,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             if (gamepad1.dpad_down){
                 FunniArm2.setPosition((FunniArm2.getPosition() - 0.02));
             }
-            launcher1.setPower(gamepad1.left_trigger);
-            launcher2.setPower(gamepad1.right_trigger);
+
+
             @TeleOp(name = "BIOBUZZ AprilTag Cluster", group = "Vision")
             class BiobuzzAprilTagOpMode extends LinearOpMode {
 
