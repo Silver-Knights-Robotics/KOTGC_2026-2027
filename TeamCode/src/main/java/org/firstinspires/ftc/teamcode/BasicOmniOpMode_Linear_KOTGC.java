@@ -70,7 +70,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
     private Servo FunniArm = null;
     private DcMotor intake = null;
     private Servo FunniArm2 = null;
-    private Servo servo2 = null;
+    private Servo kicker1 = null;
+    private Servo kicker2 = null;
     @Override
     public void runOpMode() {
 
@@ -85,6 +86,8 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
         FunniArm2 = hardwareMap.get(Servo.class, "main_arm 2");
         launcher2 = hardwareMap.get(DcMotor.class, "launcher2");
         intake = hardwareMap.get(DcMotor.class, "intake");
+        kicker1 = hardwareMap.get(Servo.class, "kicker1");
+        kicker2 = hardwareMap.get(Servo.class, "kicker2");
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
         // ########################################################################################
@@ -184,10 +187,12 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
 
             telemetry.addData("Servo Position", FunniArm.getPosition());
             telemetry.addData("Servo Position", FunniArm2.getPosition());
+            telemetry.addData("Servo Position", kicker1.getPosition());
+            telemetry.addData("Servo Position", kicker2.getPosition());
             if (gamepad1.dpad_up) {
                 FunniArm.setPosition((FunniArm.getPosition() + 0.01));
             }
-            if (gamepad1.dpad_down) {
+            if (gamepad1.dpad_down)  {
                 FunniArm.setPosition((FunniArm.getPosition() - 0.01));
             }
             if (gamepad1.dpad_up) {
@@ -197,6 +202,17 @@ public class BasicOmniOpMode_Linear_KOTGC extends LinearOpMode {
             if (gamepad1.dpad_down){
                 FunniArm2.setPosition((FunniArm2.getPosition() - 0.02));
             }
+            if (gamepad1.right_bumper){
+                kicker1.setPosition((kicker1.getPosition() + 0.02));
+            } else {
+                kicker1.setPosition(0);
+            }
+            if (gamepad1.left_bumper){
+                kicker2.setPosition((kicker2.getPosition() + 0.02));
+            } else {
+                kicker2.setPosition(0);
+            }
+
 
 
             @TeleOp(name = "BIOBUZZ AprilTag Cluster", group = "Vision")
